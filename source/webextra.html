@@ -108,6 +108,7 @@ heads.forEach(h=>{
 });
 const openFor=id=>{const t=document.getElementById(id);if(!t)return;let p=t;while(p){if(p.classList&&p.classList.contains('areabody')&&p._head)p._head._open();p=p.parentElement;}if(t._open)t._open();};
 document.querySelectorAll('nav.toc a').forEach(a=>a.addEventListener('click',()=>openFor(a.getAttribute('href').slice(1))));
+{const st=document.getElementById('stay');if(st&&st.click&&location.hash!=='#stay')st.click();}
 if(location.hash)openFor(location.hash.slice(1));
 const first=document.getElementById('areas');
 if(first&&first.nextElementSibling){const p=document.createElement('p');p.className='foldhint';p.textContent='Tap a section or area to fold or unfold it.';first.nextElementSibling.prepend(p);}
