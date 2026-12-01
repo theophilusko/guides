@@ -1,0 +1,111 @@
+@media screen{
+ h1.section{margin-top:72px;font-size:26px;padding:16px 18px}
+ .tkrow .ph .row{width:100%!important}
+ .card.ov .ohrow .ph .row{width:100%!important}
+ h2.ht.area{margin-top:56px;font-size:20px;padding:14px 16px}
+ #luohu h2.ht.area{margin-top:10px}
+ body{max-width:860px;margin:0 auto;padding:20px 16px 60px;font-size:15.5px;background:#fff}
+ header{margin-top:6px}
+ nav.toc .tocdots,nav.toc .tocpg{display:none}
+ nav.toc a{padding:4px 0;font-size:15px}
+ nav.toc a:hover span:first-child{text-decoration:underline}
+ html{scroll-behavior:smooth;scroll-padding-top:12px}
+ .dlwrap{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+ .dl{font:600 15px/1 inherit;font-family:inherit;background:#1f2328;color:#fff;border:0;border-radius:8px;padding:12px 16px;min-height:44px;cursor:pointer}
+ .dl:focus-visible{outline:3px solid #c0392b;outline-offset:2px}
+ .dlmsg{font-size:13px;color:#555}
+ img{max-width:100%;height:auto}
+ .card{margin-top:14px}
+ .pagebrk,[style*="break-before"]{margin-top:28px}
+}
+@media print{.dlwrap{display:none}}
+.dlwrap[hidden]{display:none!important}
+@media screen and (max-width:600px){body{font-size:15px;padding:14px 10px 48px}h1.title{font-size:24pt}}
+
+@media screen{
+ .ph img{cursor:zoom-in}
+ .lb{position:fixed;inset:0;background:rgba(10,10,12,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+ .lb.on{display:flex}
+ .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;cursor:zoom-out}
+ .lb button{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+ .lb a{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#ddd;font-size:13px}
+ .lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer}
+ .lb .prev{left:8px}.lb .next{right:8px;left:auto}
+}
+
+@media screen{
+ h2.ht.area{cursor:pointer;position:relative;padding-right:44px!important;user-select:none}
+ h2.ht.area::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;margin-top:-8px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(45deg);transition:transform .2s}
+ h2.ht.area.folded::after{transform:rotate(-45deg);margin-top:-5px}
+ h2.ht.area:focus-visible{outline:3px solid #c0392b;outline-offset:2px}
+ .areabody[hidden]{display:none!important}
+ .foldhint{font-size:13px;color:#57606a;margin:-2px 0 10px}
+}
+@media (prefers-reduced-motion:reduce){h2.ht.area::after{transition:none}}
+
+@media screen{
+ h1.section.foldable{cursor:pointer;position:relative;padding-right:48px!important;user-select:none}
+ h1.section.foldable::after{content:"";position:absolute;right:22px;top:50%;width:11px;height:11px;margin-top:-9px;border-right:2.5px solid #16324a;border-bottom:2.5px solid #16324a;transform:rotate(45deg);transition:transform .2s}
+ h1.section.foldable.folded::after{transform:rotate(-45deg);margin-top:-6px}
+ h1.section.foldable:focus-visible{outline:3px solid #2f6fb0;outline-offset:2px}
+}
+
+@media screen{
+ .card.ov .hqrow .ph .row,.card.ov .ohrow .ph .row,.tkrow .ph .row{width:100%!important}
+}
+<!--SPLIT--><div class="dlwrap" id="dlwrap" hidden><button class="dl" id="dlbtn" type="button">Download PDF (for offline use)</button><span class="dlmsg" id="dlmsg"></span></div><!--SPLIT--><script>
+{
+const wrap=document.getElementById('dlwrap'),btn=document.getElementById('dlbtn'),msg=document.getElementById('dlmsg');
+let dl=null;
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{dl=d;if(d)wrap.hidden=false;}).catch(()=>{});}
+btn.addEventListener('click',async()=>{
+  if(!dl)return;
+  msg.textContent='Preparing…';btn.disabled=true;
+  try{
+    const r=await fetch('Shenzhen_Guide.pdf');const b=await r.blob();
+    await dl.save({filename:'Shenzhen_Guide.pdf',data:b});msg.textContent='Saved.';
+  }catch(e){
+    const c=e&&e.code;
+    msg.textContent=c==='declined'?'':(c==='host_unavailable'?'Open this page in a browser or on a computer to save the PDF.':'Couldn’t save the PDF here.');
+  }finally{btn.disabled=false;}
+});
+}
+
+{
+const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Photo viewer');
+lb.innerHTML='<img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="nav prev" aria-label="Previous photo">‹</button><button type="button" class="nav next" aria-label="Next photo">›</button><a target="_blank" rel="noopener">Open full size ↗</a>';
+document.body.appendChild(lb);
+const im=lb.querySelector('img'),a=lb.querySelector('a');
+const all=[...document.querySelectorAll('.ph img')];let cur=-1;
+const full=s=>s.replace(/(^|\/)img\//,'$1full/img/');
+function show(i){cur=(i+all.length)%all.length;const s=all[cur].getAttribute('src');im.src=s;const f=full(s);const pre=new Image();pre.onload=()=>{if(all[cur].getAttribute('src')===s)im.src=f};pre.src=f;a.href=f;lb.classList.add('on');document.body.style.overflow='hidden';}
+function hide(){lb.classList.remove('on');document.body.style.overflow='';im.src='';}
+all.forEach((el,i)=>el.addEventListener('click',()=>show(i)));
+lb.querySelector('.x').addEventListener('click',hide);
+lb.querySelector('.prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1)});
+lb.querySelector('.next').addEventListener('click',e=>{e.stopPropagation();show(cur+1)});
+im.addEventListener('click',hide);
+lb.addEventListener('click',e=>{if(e.target===lb)hide()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+}
+
+{
+const heads=[...document.querySelectorAll('h1.section,h2.ht.area')];
+heads.forEach(h=>{
+  const nodes=[];let n=h.nextSibling;while(n){nodes.push(n);n=n.nextSibling;}
+  if(!nodes.length)return;
+  const body=document.createElement('div');body.className='areabody';body._head=h;
+  h.parentNode.insertBefore(body,nodes[0]);nodes.forEach(x=>body.appendChild(x));
+  h.classList.add('foldable');h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded','true');
+  const toggle=(open)=>{const o=open===undefined?body.hidden:open;body.hidden=!o;h.classList.toggle('folded',!o);h.setAttribute('aria-expanded',String(o));};
+  h.addEventListener('click',()=>toggle());
+  h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+  h._open=()=>toggle(true);
+});
+const openFor=id=>{const t=document.getElementById(id);if(!t)return;let p=t;while(p){if(p.classList&&p.classList.contains('areabody')&&p._head)p._head._open();p=p.parentElement;}if(t._open)t._open();};
+document.querySelectorAll('nav.toc a').forEach(a=>a.addEventListener('click',()=>openFor(a.getAttribute('href').slice(1))));
+if(location.hash)openFor(location.hash.slice(1));
+const first=document.getElementById('areas');
+if(first&&first.nextElementSibling){const p=document.createElement('p');p.className='foldhint';p.textContent='Tap a section or area to fold or unfold it.';first.nextElementSibling.prepend(p);}
+}
+</script>

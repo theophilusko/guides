@@ -1,0 +1,147 @@
+@page { size: Letter; margin: 0.65in 0.7in; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Helvetica Neue", Arial, "Noto Sans CJK SC", sans-serif; font-size: 10pt; line-height: 1.45; color: #1f2328; margin: 0; }
+b { font-weight: 700; }
+
+/* inline Chinese + pinyin */
+.z { font-family: "Noto Sans CJK SC", sans-serif; font-weight: 700; white-space: nowrap; }
+.z i { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-style: normal; font-weight: 400; color: #8c959f; font-size: 0.85em; margin-left: 4px; }
+.chk { color: #c0392b; font-weight: 700; font-size: 8pt; vertical-align: super; margin-left: 1px; }
+
+header { border-bottom: 2px solid #1f2328; padding-bottom: 10px; margin-bottom: 14px; }
+.title { font-size: 24pt; margin: 0 0 2px; letter-spacing: -0.5px; }
+.sub { color: #6a737d; font-size: 10pt; margin: 0; }
+.tip { background: #f6f8fa; border-left: 3px solid #c0392b; padding: 8px 12px; font-size: 9.5pt; margin: 0 0 6px; }
+
+h1.city { font-size: 22pt; margin: 0 0 4px; padding: 0 0 8px; border-bottom: 2px solid #1f2328; letter-spacing: -0.5px; }
+h1.city .z { color: #c0392b; font-size: 0.85em; margin-left: 8px; }
+h1.city .z i { font-size: 0.5em; }
+h2 { font-size: 13pt; margin: 18px 0 2px; text-transform: uppercase; letter-spacing: 1px; color: #57606a; break-after: avoid; }
+h2.ht { font-size: 15pt; text-transform: none; letter-spacing: 0; color: #1f2328; border-bottom: 1px solid #d0d7de; padding-bottom: 4px; margin-top: 20px; }
+.subnote { break-after: avoid; color: #6a737d; font-size: 9.5pt; margin: 2px 0 8px; }
+
+.card { margin: 10px 0 0; padding: 10px 14px; border: 1px solid #e1e4e8; border-radius: 8px; break-inside: auto; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.head { break-after: avoid; display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.hz b { display: block; font-family: "Noto Sans CJK SC", sans-serif; font-size: 15pt; line-height: 1.2; }
+.hz i { display: block; font-style: normal; font-size: 8.5pt; color: #8c959f; }
+.he { font-weight: 600; color: #57606a; font-size: 10.5pt; padding-bottom: 2px; flex: 1; }
+.tag { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: 1px 7px; border-radius: 10px; color: #fff; margin-left: 8px; vertical-align: 1px; }
+.tag.grey { background: #8c959f; }
+.tag.blue { background: #2f6f9f; }
+.meta { break-after: avoid; color: #6a737d; font-size: 9pt; margin: 4px 0 4px; }
+
+.label { break-after: avoid; font-weight: 700; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.6px; color: #c0392b; margin: 8px 0 3px; }
+.label .z { text-transform: none; letter-spacing: 0; color: #1f2328; }
+.dishes { border-top: 1px solid #f0f2f4; }
+.dish { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 5px 0; border-bottom: 1px solid #f0f2f4; break-inside: avoid; }
+.dz b { font-family: "Noto Sans CJK SC", sans-serif; font-size: 11pt; }
+.dz i { display: block; font-style: normal; font-size: 8pt; color: #8c959f; line-height: 1.3; }
+.de { font-size: 10pt; }
+ul { margin: 0; padding-left: 18px; }
+li { margin: 2px 0; }
+p { margin: 5px 0; }
+.group { margin-top: 14px; }
+p, li { orphans: 3; widows: 3; } .card.small { break-inside: avoid; }
+.tipline { font-size: 9pt; color:#6a737d; margin-top:6px; } .dz b { white-space: normal; }
+.near { font-size: 9pt; background:#f1f8f4; border-left:3px solid #2e8b57; padding:5px 9px; margin-top:8px; } .near b{color:#2e8b57}
+.gs { color:#2e8b57; font-weight:600; }
+a { color:#2f6f9f; text-decoration:none; font-weight:600; }
+.ph { margin: 8px 0 6px; break-inside: avoid; }
+.ph img { display:block; border-radius: 6px; }
+.ph:not(.two) img { max-width:100%; max-height:2.7in; width:auto; height:auto; margin:0 auto; }
+.ph.two .row img { min-width:0; height:auto; }
+.ph figcaption { font-size: 8pt; color: #8c959f; margin-top: 3px; }
+.ph .row { display:flex; gap:6px; }
+
+.top{break-inside:avoid}
+
+ul.get{margin:8px 0 6px;padding-left:18px;}
+ul.get li{margin:0 0 3px;break-inside:avoid;font-size:inherit}
+ul.get li b{font-weight:700}
+
+
+.tko p{margin:0 0 13px;line-height:1.6}
+
+p.lead{font-weight:700;font-size:10.5pt;margin:8px 0 6px;color:#1f2328}
+.znote{font-family:inherit;font-size:10.5pt;font-weight:600;color:#57606a;margin-left:6px}
+
+.card{break-inside:avoid;page-break-inside:avoid}
+
+b.warn{color:#c0392b;font-weight:700}
+
+p.simhead{font-weight:700;color:#c0392b;font-size:11.5pt;margin:20px 0 4px !important}
+
+.tipbox{background:#fff4c2;border-left:4px solid #f0b400;padding:8px 10px;margin:8px 0;border-radius:4px;font-size:10.5pt}
+
+h1.region{font-size:19pt;margin:26px 0 4px;padding-bottom:4px;border-bottom:2px solid #1f2328;break-after:avoid}
+h1.region .z{font-size:13pt}
+p.regintro{color:#57606a;margin:4px 0 10px}
+h3.rsub{font-size:11.5pt;margin:12px 0 4px;color:#1f2328;break-after:avoid}
+.card.ov h3.rsub:first-child{margin-top:0}
+
+h1.section{font-size:20pt;margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid #1f2328;break-after:avoid}
+
+.keep{break-inside:avoid}
+
+.card.ov{break-inside:auto;page-break-inside:auto}
+.keep{break-inside:auto}
+h1.section,h2.ht,p.regintro{break-after:avoid}
+.card.ov h3.rsub{break-after:avoid}
+.card.ov figure{break-inside:avoid}
+
+.nobrk{break-inside:avoid;page-break-inside:avoid}
+
+.pagebrk{break-before:page;page-break-before:always}
+
+.card.ov .ph .row{width:72%;margin:0 auto}
+.card.ov .ph figcaption{text-align:center}
+.nobrk{break-inside:auto;page-break-inside:auto}
+
+.card.ov .ph .row{width:64%}
+
+.nopy .z i{display:none}
+
+.card.ov .fullrow .ph .row{width:100%}
+.card.ov .swrow .ph .row{width:100%}
+.card.sm .ph .row{width:60%;margin:0 auto}
+.card.sm .ph figcaption{width:60%;margin-left:auto;margin-right:auto}
+.card.ov ul.get li{break-inside:auto}
+.card.ov .lsrow .ph .row{width:62%}
+.card.ov .dmrow .ph .row{width:100%}
+.card.ov .bkrow .ph .row{width:100%}
+.card.ov .hqrow .ph .row{width:46%}
+.card.ov .ohrow .ph .row{width:80%}
+.card.ov .oh2row .ph .row{width:42%}
+@page { @bottom-center { content: counter(page); font-size: 9pt; color: #888; } }
+nav.toc{border:1px solid #e1e4e8;border-radius:8px;padding:10px 16px 12px;margin:6px 0 10px}
+nav.toc h2{font-size:12pt;margin:0 0 6px}
+nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin:3px 0}
+nav.toc a{display:flex;align-items:baseline;color:#1f2328;text-decoration:none;font-size:10.5pt}
+nav.toc .tocdots{flex:1;border-bottom:1px dotted #aaa;margin:0 6px;transform:translateY(-3px)}
+nav.toc .tocpg{min-width:1.5em;text-align:right;color:#555}
+nav.toc li.lv1{padding-left:14px}
+nav.toc li.lv2{padding-left:30px}
+nav.toc li.lv2 a{font-size:9.5pt;color:#444}
+nav.toc li.lv0{margin-top:6px}
+.card.ov h3.rsub.place{font-size:13pt;border-top:1px solid #c9d1d9;padding-top:12px;margin-top:18px}
+.card.ov > h3.rsub.place:first-child,.card.ov > .nobrk:first-child > h3.rsub.place:first-child{border-top:0;padding-top:0;margin-top:0}
+.card.ov h3.rsub.minor{font-size:11pt;margin-top:14px}
+p.lead:empty{display:none}
+h2.ht.area{background:#1f2328;color:#fff;padding:10px 14px;border-radius:8px;border:0;font-size:15pt;margin:4px 0 8px}
+h2.ht.area .z{color:#d0d7de}
+h2.ht.area + p.regintro{margin-top:4px}
+.tkrow .ph .row{width:100%}
+p.simhead{break-after:avoid;page-break-after:avoid}
+h1.title .byline{font-size:10pt;font-weight:400;color:#6a737d;margin-left:8px;white-space:nowrap;vertical-align:middle}
+h1.title .byline{display:block;margin:6px 0 0;vertical-align:baseline}
+h1.section{background:#b8322a;color:#fff;padding:12px 16px;border-radius:8px;border-bottom:0;font-size:19pt;margin:6px 0 12px}
+h1.section .z{color:#f6d5d1}
+h1.section{background:#245e66}
+h1.section .z{color:#cfe6e8}
+h1.section{background:rgba(70,140,205,.16);color:#16324a;border:1px solid rgba(70,140,205,.25)}
+h1.section .z{color:#3d5a73}
+p.arealead{font-size:11pt;margin:4px 2px 12px}p.arealead a{color:#1f4f7a;text-decoration:none;border-bottom:1px solid rgba(31,79,122,.35)}
+div.arealead{background:#fff6d6;border:1px solid #f0d77a;border-left:4px solid #e0b400;border-radius:8px;padding:9px 12px;margin:4px 0 10px;font-size:10.5pt;line-height:1.6}
+div.arealead a{color:#1f2328;text-decoration:none;white-space:nowrap}
+.shtk .ph .row{width:85%}
