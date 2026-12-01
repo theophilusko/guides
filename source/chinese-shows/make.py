@@ -33,7 +33,7 @@ shows=[
  [('https://www.youtube.com/watch?v=HqODiKTH8a4','Episode 1 on YouTube'),('https://www.imdb.com/title/tt11298328/','IMDb')]),
 ('漫长的季节','Màncháng de Jìjié (The Long Season) · Murder mystery',
  "One of the highest-rated Chinese dramas out there and has won many awards. You may need an iQIYI account to watch it. Heads up: it's in 东北话. A friend recommended it early in my learning and I found it nearly impossible to follow with the thick accents and local dialect words. Now it's easier, but still challenging even with Chinese subtitles. 东北话 is very close to 普通话 and native speakers understand it fine, but my girlfriend said it would be like trying to learn English by listening to a bunch of people with Indian accents. Understandable to native speakers, but maybe not the best for someone learning the language. That said, there are lots of jokes about 东北 people and their funny ways of saying things, and most Chinese people I've talked to have seen it. This mini primer on the vocab helps, and if you use some of it with the folks in Shenzhen they'll probably find it funny coming from you.",
- [('https://www.imdb.com/title/tt27628576/','IMDb'),('https://www.youtube.com/watch?v=rILHU21K6EM','东北话 vocab primer (YouTube)')]),
+ [('https://www.youtube.com/watch?v=xs0OJVemJz4','Full series on YouTube (US)'),('https://www.imdb.com/title/tt27628576/','IMDb'),('https://www.youtube.com/watch?v=rILHU21K6EM','东北话 vocab primer (YouTube)')]),
 ]
 st=[Paragraph('Chinese shows to watch',title),Spacer(1,2),
     Paragraph('For Andrew, from Theo',sub),Spacer(1,8)]
