@@ -24,7 +24,7 @@ def a(url,label): return f'<a href="{url}" color="{link}"><u>{label}</u></a>'
 shows=[
 ('家有儿女','Jiā Yǒu Ér Nǚ · Sitcom',
  "Chill, funny sitcom. Nice to have on in the background while you do other things, since you don't need to catch every bit of the plot. It follows a remarried mom and dad handling daily life with their naughty kids, so you get a lot of everyday colloquial Chinese. Everyone speaks with a standard Beijing accent.",
- [('https://www.youtube.com/watch?v=PC3DmhI-3tU&list=PLO1KXMn-Zv0ImMjoFJq-ReoQmbz8OPhsI','Full series on YouTube')]),
+ [('https://www.youtube.com/watch?v=PC3DmhI-3tU&list=PLO1KXMn-Zv0ImMjoFJq-ReoQmbz8OPhsI','Full series on YouTube'),('https://www.imdb.com/title/tt2324525/','IMDb')]),
 ('开端','Kāi Duān (Reset) · Thriller · Time loop',
  "Pretty fun. They're trying to solve a puzzle about a bomb on a bus, but they keep getting stuck in a time loop that resets while they work on it.",
  [('https://www.youtube.com/watch?v=0BpqrU3D-TU','YouTube'),('https://www.imdb.com/title/tt17506706/','IMDb')]),
