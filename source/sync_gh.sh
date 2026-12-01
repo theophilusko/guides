@@ -22,6 +22,19 @@ h=h.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" 
 open('/home/claude/guides/shanghai/index.html','w').write(h)
 PY2
 rm -rf guides/shanghai/img guides/shanghai/full && cp -r web_sh/img web_sh/full guides/shanghai/ && cp web_sh/Shanghai_Food_Guide.pdf guides/shanghai/
+
+python3 - <<'PY3'
+for city,title,cov in [('shenzhen','Shenzhen Guide: Food &amp; Places','cover_sz.jpg'),('shanghai','Shanghai Food Guide','cover_sh.jpg')]:
+    p=f'/home/claude/guides/{city}/index.html'; h=open(p).read()
+    url=f'https://theophilusko.github.io/guides/{city}/'
+    og=(f'<meta property="og:title" content="{title}"><meta property="og:description" content="Written by Theo Ko">'
+        f'<meta property="og:type" content="website"><meta property="og:url" content="{url}">'
+        f'<meta property="og:image" content="{url}cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+        f'<meta name="twitter:card" content="summary_large_image">')
+    if 'og:image' not in h: h=h.replace('<meta charset="utf-8">','<meta charset="utf-8">'+og,1)
+    open(p,'w').write(h)
+    import shutil; shutil.copy('/home/claude/'+cov, f'/home/claude/guides/{city}/cover.jpg')
+PY3
 cd guides && git add -A && if ! git diff --cached --quiet; then git commit -q -m "${1:-Update Shenzhen guide}
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

@@ -15,6 +15,7 @@ for p in sorted(set(re.findall(r'src="(img/[^"]+)"',h))):
 open('/home/claude/web/_pdf.html','w').write(h.replace('__DL__',''))
 web=open('/home/claude/webextra.html').read()
 css,btn,js=web.split('<!--SPLIT-->')
+h=h.replace('</title>','</title><link rel="artifact-thumbnail" href="thumb.jpg">',1); import shutil; shutil.copy('/home/claude/cover_sz.jpg','/home/claude/web/thumb.jpg')
 h=h.replace('</style>',css+'</style>',1).replace('__DL__',btn).replace('</body>',js+'</body>')
 open('/home/claude/web/index.html','w').write(h)
 PY
