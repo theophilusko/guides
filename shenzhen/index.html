@@ -167,6 +167,16 @@ p.simhead{break-after:avoid;page-break-after:avoid}
  .lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer}
  .lb .prev{left:8px}.lb .next{right:8px;left:auto}
 }
+
+@media screen{
+ h2.ht.area{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;user-select:none}
+ h2.ht.area::after{content:"";width:10px;height:10px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none;margin-right:6px}
+ h2.ht.area.folded::after{transform:rotate(-45deg)}
+ h2.ht.area:focus-visible{outline:3px solid #c0392b;outline-offset:2px}
+ .areabody[hidden]{display:none!important}
+ .foldhint{font-size:13px;color:#57606a;margin:-2px 0 10px}
+}
+@media (prefers-reduced-motion:reduce){h2.ht.area::after{transition:none}}
 </style></head><body>
 <header><h1 class="title">Shenzhen Guide: Food & Places</h1></header>
 <nav class="toc"><h2>Contents</h2><ul><li class="lv0"><a href="#before"><span class="zplain">Takeout</span><span class="tocdots"></span><span class="tocpg">2</span></a></li><li class="lv0"><a href="#stay"><span class="zplain">Some Hotels to Stay At</span><span class="tocdots"></span><span class="tocpg">3</span></a></li><li class="lv0"><a href="#food"><span class="zplain">Main Food Recs</span><span class="tocdots"></span><span class="tocpg">4</span></a></li><li class="lv0"><a href="#areas"><span class="zplain">Areas to Visit</span><span class="tocdots"></span><span class="tocpg">9</span></a></li><li class="lv1"><a href="#luohu"><span class="zplain">Luohu / Futian</span><span class="tocdots"></span><span class="tocpg">9</span></a></li><li class="lv2"><a href="#p-coco"><span class="zplain">COCO Park</span><span class="tocdots"></span><span class="tocpg">9</span></a></li><li class="lv2"><a href="#p-dongmen"><span class="zplain">东门老街 (Dongmen Old Street)</span><span class="tocdots"></span><span class="tocpg">10</span></a></li><li class="lv2"><a href="#p-mixc"><span class="zplain">万象城 (MixC mall)</span><span class="tocdots"></span><span class="tocpg">11</span></a></li><li class="lv2"><a href="#p-hqb"><span class="zplain">华强北 (Huaqiangbei)</span><span class="tocdots"></span><span class="tocpg">11</span></a></li><li class="lv1"><a href="#nanshan"><span class="zplain">Nanshan</span><span class="tocdots"></span><span class="tocpg">12</span></a></li><li class="lv2"><a href="#p-seaworld"><span class="zplain">Sea World / K11</span><span class="tocdots"></span><span class="tocpg">12</span></a></li><li class="lv2"><a href="#p-bike"><span class="zplain">Bike to Sea World</span><span class="tocdots"></span><span class="tocpg">14</span></a></li><li class="lv2"><a href="#p-mixcworld"><span class="zplain">MixC World</span><span class="tocdots"></span><span class="tocpg">14</span></a></li><li class="lv1"><a href="#ohbay"><span class="zplain">Bao'an</span><span class="tocdots"></span><span class="tocpg">15</span></a></li><li class="lv2"><a href="#p-ohbay"><span class="zplain">OH Bay + Michelin street</span><span class="tocdots"></span><span class="tocpg">15</span></a></li><li class="lv0"><a href="#more"><span class="zplain">More Food (Honorable Mentions)</span><span class="tocdots"></span><span class="tocpg">17</span></a></li></ul><div class="dlwrap"><a class="dl" href="Shenzhen_Guide.pdf" download style="text-decoration:none;display:inline-flex;align-items:center">Download PDF (for offline use)</a></div></nav>
@@ -228,6 +238,31 @@ lb.querySelector('.next').addEventListener('click',e=>{e.stopPropagation();show(
 im.addEventListener('click',hide);
 lb.addEventListener('click',e=>{if(e.target===lb)hide()});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+}
+
+{
+const heads=[...document.querySelectorAll('h2.ht.area')];
+heads.forEach(h=>{
+  const box=h.parentElement;
+  const body=document.createElement('div');body.className='areabody';
+  let nodes=[];
+  if(box.children.length===1){let n=box.nextSibling;while(n){nodes.push(n);n=n.nextSibling;}}
+  else{let n=h.nextSibling;while(n){nodes.push(n);n=n.nextSibling;}}
+  const parent=nodes.length?nodes[0].parentNode:null;
+  if(!parent)return;
+  parent.insertBefore(body,nodes[0]);nodes.forEach(n=>body.appendChild(n));
+  h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded','true');
+  const toggle=(open)=>{const o=open===undefined?body.hidden:open;body.hidden=!o;h.classList.toggle('folded',!o);h.setAttribute('aria-expanded',String(o));};
+  h.addEventListener('click',()=>toggle());
+  h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+  h._open=()=>toggle(true);
+});
+const openFor=id=>{const t=document.getElementById(id);if(!t)return;const b=t.closest('.areabody');if(b){const h=heads.find(x=>{const p=x.parentElement;return p.contains(b)||p.nextElementSibling===b||x.nextElementSibling===b;});if(h)h._open();}
+  heads.forEach(h=>{if(t.contains(h)||t===h.parentElement)h._open();});};
+document.querySelectorAll('nav.toc a').forEach(a=>a.addEventListener('click',()=>openFor(a.getAttribute('href').slice(1))));
+if(location.hash)openFor(location.hash.slice(1));
+const first=document.getElementById('areas');
+if(first){const p=document.createElement('p');p.className='foldhint';p.textContent='Tap an area to fold or unfold it.';first.after(p);}
 }
 </script>
 </body></html>
