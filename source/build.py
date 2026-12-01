@@ -131,7 +131,7 @@ PJ = card("珮姐重庆火锅", "Pèi Jiě Chóngqìng Huǒguō", "Pei Jie · Ch
 
 HOTEL = card("深圳君悦酒店", "Shēnzhèn Jūnyuè Jiǔdiàn", "Grand Hyatt Shenzhen · where I recommend staying",
   f"Connected to the {z('万象城','Wànxiàng Chéng')} mall (MixC)",
-  "<p>I know five-star hotels are expensive, but I think it's worth it in China. A five-star hotel here costs about the same as a shitty average hotel in San Francisco, so why not splurge a little to be extra comfortable in an unknown country that isn't very English-friendly? It's a nice, comfortable home base.</p>"
+  "<p>I know five-star hotels are expensive, but I think it's worth it in China. A five-star hotel here costs about the same as a shitty average hotel in San Francisco, so I think it makes sense to splurge a little to be extra comfortable in an unknown country that isn't very English-friendly anyhow. It's a nice, comfortable home base.</p>"
   + label("If it's full") +
   f"<p>Sometimes the Grand Hyatt gets full, or prices get driven up by all the people on Apple business trips (that's how I discovered it in the first place). Other good options: <b>St. Regis</b> {z('瑞吉','Ruìjí')} and <b>Park Hyatt</b> {z('柏悦','Bóyuè')}. I've also heard quite good things about the <b>Conrad</b> {z('康莱德','Kāngláidé')} (Hilton).</p>"
   + near(f"Fei Da Chu and Sushiro inside {z('万象城','Wànxiàng Chéng')}; Chaofa beef hot pot and Pei Jie hot pot in KK Mall next door; a No. 79 Fishing Boat nearby (best with a group)."))
@@ -355,7 +355,7 @@ MUSEUMS = bcard("博物馆","bówùguǎn","Museums, for the interested reader", 
 
 HOTEL = bcard("Grand Hyatt Shenzhen","","", P(
  "My main recommendation would be the Grand Hyatt, but I may be biased since that's the first hotel I ever stayed at in Shenzhen and my experience was great.",
- f"Connected to the {D('万象城','Wànxiàng Chéng')} mall. I know five-star hotels are expensive, but I think it's worth it in China. A five-star hotel here costs about the same as a shitty average hotel in San Francisco, so why not splurge a little to be extra comfortable in an unknown country that isn't very English-friendly? It's a nice, comfortable home base.",
+ f"Connected to the {D('万象城','Wànxiàng Chéng')} mall. I know five-star hotels are expensive, but I think it's worth it in China. A five-star hotel here costs about the same as a shitty average hotel in San Francisco, so I think it makes sense to splurge a little to be extra comfortable in an unknown country that isn't very English-friendly anyhow. It's a nice, comfortable home base.",
  f"Sometimes the Grand Hyatt gets full, or prices get driven up by all the people on Apple business trips (that's how I discovered it in the first place). Other good options are the St. Regis {D('瑞吉','Ruìjí')} and Park Hyatt {D('柏悦','Bóyuè')}, and I've also heard quite good things about the Conrad {D('康莱德','Kāngláidé')} (Hilton)."))
 
 MALLS = bcard("商场","shāngchǎng","Malls", P(
