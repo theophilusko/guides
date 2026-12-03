@@ -17,4 +17,6 @@ p{{margin:0 0 5px}} p a{{color:#1f5fa8}} .links a{{color:#1f5fa8;font-size:8.2pt
 </style></head><body><h1>Chinese shows to watch</h1><div class="sub">For Andrew, from Theo</div>
 {cards}<p class="bonus"><b>Bonus:</b> 豆瓣 (Douban) is the Chinese equivalent of IMDb. There's an iOS app if you want to read reviews and discussions in Chinese.</p></body></html>''')
 out=out.replace('This mini primer','<a href="https://www.youtube.com/watch?v=rILHU21K6EM">This mini primer</a>',1)
+out=out.replace('Understanding Fast Chinese: Northern Accent Explained','<a href="https://www.youtube.com/watch?v=4xcZAIGr77s">Understanding Fast Chinese: Northern Accent Explained</a>',1)
+out=out.replace('the one at 10:41','<a href="https://www.youtube.com/watch?v=4xcZAIGr77s&amp;t=641s">the one at 10:41</a>',1)
 open('a.html','w').write(out)
