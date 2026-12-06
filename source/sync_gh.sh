@@ -38,5 +38,5 @@ PY3
 cd guides && git add -A && if ! git diff --cached --quiet; then git commit -q -m "${1:-Update Shenzhen guide}
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_016v7d95gJDiS4DGcFSH5qMp" && git -c push.negotiate=true push -q origin main 2>&1 | tail -2; fi
+Claude-Session: https://claude.ai/code/session_016v7d96gUfF4LYwZFPBraNe" && git -c push.negotiate=true push -q origin main 2>&1 | tail -2; fi
 git log --oneline -1
