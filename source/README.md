@@ -1,5 +1,9 @@
 # Guide generator (source)
 
+> **Always start from this repo, never from a local copy left over in an old chat.**
+> Several chats edit these guides. Before any change: `git pull` (or fresh clone), copy `source/*` over the working copy, rebuild, then publish. If a push is rejected or an artifact publish reports a version conflict, someone else changed it: re-pull and re-apply your edit on top; never force-push or republish an older build.
+> Change log: 2026-12-06: Shenzhen OH Bay "Michelin-starred" -> "Michelin-recommended" (5 spots).
+
 Builds the Shenzhen and Shanghai guides (web page + PDF) from `build.py`.
 
 Restore working copy into /home/claude:
