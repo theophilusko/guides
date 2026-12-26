@@ -2,7 +2,7 @@
 
 > **Always start from this repo, never from a local copy left over in an old chat.**
 > Several chats edit these guides. Before any change: `git pull` (or fresh clone), copy `source/*` over the working copy, rebuild, then publish. If a push is rejected or an artifact publish reports a version conflict, someone else changed it: re-pull and re-apply your edit on top; never force-push or republish an older build.
-> Change log: 2026-12-26: Shanghai squirrel fish: "no specific place" clarified as Shanghai only. Shanghai Ren He Guan rewritten with links + eel photo (placeholder "Theo to add images here later": replace when Theo sends photos); Xinjiang bullets + zhuafan photo, Shanghai only. 2026-12-06: Shenzhen OH Bay "Michelin-starred" -> "Michelin-recommended" (5 spots).
+> Change log: 2026-12-26: added Theo's own photos of Ren He Guan (rhg_pork, rhg_crab) and three-shrimp noodles (sanxia); rhg_crab and sanxia are upscaled previews, swap in full-size ones when Theo sends them. 2026-12-26: Shanghai squirrel fish: "no specific place" clarified as Shanghai only. Shanghai Ren He Guan rewritten with links + eel photo; Xinjiang bullets + zhuafan photo, Shanghai only. 2026-12-06: Shenzhen OH Bay "Michelin-starred" -> "Michelin-recommended" (5 spots).
 
 Builds the Shenzhen and Shanghai guides (web page + PDF) from `build.py`.
 
