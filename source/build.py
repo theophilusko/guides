@@ -305,8 +305,15 @@ BHL = bcard("八合里","Bā Hé Lǐ","Ba He Li · Chaoshan beef hot pot", P(
   "It's killed probably within a day of you eating it. The soup is deliberately quite bland so you can taste the freshness of the beef, and you can always use sauces to add some flavour if you want. If you're going to the south anyway, then there are much better fresh-slaughter <span class=\"zplain\">Chaoshan</span> hot pot places to try there, so skip it in Shanghai. But if you'll only be in Shanghai and want to try it, this could be worth a visit."),
  photo=['img/baheli.jpg','img/baheli2.jpg'], cap='')
 
+CCSA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized'
 RHG = bcard("人和馆","Rén Hé Guǎn","Ren He Guan · classic Shanghai food", P(
- "Popular with tourists. Honestly, just look online for what to get; the internet will have better suggestions than me. I'm just OK with it."))
+ "Really popular with tourists, and quite a few people like it. Honestly, the internet will have better suggestions than me. I've only been there once, and I'm not crazy about it. Look at these for recommendations: "
+ '<a href="https://rachelgouk.com/ren-he-guan-shanghainese-food-best-hong-shao-rou/">Rachel Gouk</a>, '
+ '<a href="https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/ren-he-guan-zhaojiabang-road">Michelin Guide</a>, '
+ '<a href="https://sg.trip.com/moments/poi-ren-he-guan-shanghai-cuisine-28576182/">Trip.com</a>. '
+ f"In addition to the generic stuff recommended there, I would also second eating the sizzling eel ({D('茭白响油鳝丝','jiāobái xiǎngyóu shànsī')}).",
+ '<i>Theo to add images here later</i>'),
+ photo='img/eel.jpg', cap='Sizzling eel at another restaurant · Photo: <a href="https://commons.wikimedia.org/wiki/File:Stir-fried_shredded_eel_with_hot_oil_and_ginger_at_Songhelou_Suzhou_Noodles,_Parkview_Green_%2820210126165145%29.jpg">N509FZ</a>, '+CCSA)
 
 SXM = bcard("三虾面","sān xiā miàn","Three-shrimp noodles, in Suzhou", P(
  "One of Suzhou's popular crab/shrimp dishes: noodles topped with shrimp meat, roe and “brains.”",
@@ -529,6 +536,18 @@ SZ = SZ.replace('<p>The catch: you need a Chinese SIM card to use the apps (brin
 SZ = SZ.replace("Chongqing noodles for dinner? What about Beijing roast duck for like $10? Don't know what to choose? It's OK, just order all of them", "Chongqing noodles for dinner? Don't know what to choose? It's OK, just order all three")
 SH = SH.replace('<p class="simhead">BUT you need to get a Chinese SIM:</p>', '<div class="fullrow tkrow shtk">' + phot(['img/tk/logo.jpg','img/tk/riders.jpg','img/tk/claypot1.jpg','img/tk/claypot2.jpg'], '') + phot(['img/tk/combo.jpg','img/tk/tea.jpg','img/tk/bag.jpg'], "I ordered claypot rice and it literally came to my home in a claypot... Also, delivery fees are so cheap that I'll often order from a few places together, for example Japanese food and pizza in the bottom-left photo.") + '</div><p class="simhead">BUT you need to get a Chinese SIM:</p>', 1)
 SH = SH.replace('<p class="simhead">BUT you need to get a Chinese SIM:</p>','<p class="simhead">BUT you need to get a Chinese SIM:</p><p>You need a Chinese phone number to sign up for the <span class="zplain"><b>美团</b></span> (Meituan) app and order takeout, so that\'s what the SIM card is for.</p>',1)
+# Shanghai only: extra bullets + 抓饭 photo in the Xinjiang card (XJ is shared with Shenzhen)
+_xj="a big plate of chicken with hand-pulled noodles and lots of spices</li>"
+assert SH.count(_xj)==1
+SH = SH.replace(_xj, _xj[:-5] + f" (can be a tad spicy depending on the place)</li><li>{D('羊肉串','yángròuchuàn')}: lamb skewers</li><li>{D('抓饭','zhuāfàn')}: rice cooked with lamb and carrots. It can look bland, but trust me, it's way more flavorful than it looks</li>")
+_big='烤包子 · 大盘鸡 · 拌面 · 大盘鸡</figcaption>'
+assert SH.count(_big)==1
+_i=SH.index(_big); _j=SH.rindex('</div><figcaption>',0,_i)
+from PIL import Image as _ZI
+_w,_h=_ZI.open('img/zhuafan.jpg').size
+SH = SH[:_j]+f'<img src="img/zhuafan.jpg" style="flex:{_w/_h:.4f} 1 0">'+SH[_j:_i]+'烤包子 · 大盘鸡 · 拌面 · 大盘鸡 · 抓饭 (抓饭 photo: <a href="https://commons.wikimedia.org/wiki/File:Polu_at_Yisilan_Restaurant_Beijing_%2820171027184234%29.jpg">N509FZ</a>, '+CCSA+')</figcaption>'+SH[_i+len(_big):]
+# PDF only: slightly smaller Bottega photo keeps Xinjiang + Bottega on one page
+SH = SH.replace('</style>','@media print{.ph img[src*="bottega"]{max-height:1.95in!important}}</style>',1)
 open("/home/claude/guide_sh.html","w").write(SH)
 SZ = SZ.replace('<p class="simhead">BUT you need to get a Chinese SIM:</p>', '<div class="fullrow tkrow">' + phot(['img/tk/logo.jpg','img/tk/riders.jpg','img/tk/claypot1.jpg','img/tk/claypot2.jpg'], '') + phot(['img/tk/combo.jpg','img/tk/tea.jpg','img/tk/bag.jpg'], "I ordered claypot rice and it literally came to my home in a claypot... Also, delivery fees are so cheap that I'll often order from a few places together, for example Japanese food and pizza in the bottom-left photo.") + '</div><p class="simhead">BUT you need to get a Chinese SIM:</p>', 1)
 SZ = SZ.replace('<p class="simhead">BUT you need to get a Chinese SIM:</p>','<p class="simhead">BUT you need to get a Chinese SIM:</p><p>You need a Chinese phone number to sign up for the <span class="zplain"><b>美团</b></span> (Meituan) app and order takeout, so that\'s what the SIM card is for.</p>',1)
