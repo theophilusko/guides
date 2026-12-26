@@ -297,7 +297,7 @@ BOT = bcard("Bottega","","Italian · Neapolitan pizza and pasta", P(
  f"It may be surprising that I'm recommending an Italian restaurant in Shanghai, but honestly I think it's just that good. Highly, highly recommend the bolognese pasta, {D('牛肉意面','niúròu yìmiàn')}, and order any pizza you desire. I think Shanghai may actually have better Italian food than North America, but maybe you'll disagree. Highly recommend trying it if you get the chance."))
 
 SQ = bcard("稻山村苏州菜松鼠桂鱼 <span class=\"znote\">(in Suzhou, not Shanghai)</span>","Dào Shān Cūn Sūzhōu Cài Sōngshǔ Guìyú","Dao Shan Cun · squirrel fish", P(
-  f"{D('松鼠桂鱼','sōngshǔ guìyú')} (“squirrel fish”) is a sweet-and-sour fried fish from <span class=\"zplain\">Suzhou</span>, and it's stellar. <span class=\"zplain\"><b>稻山村</b></span> is a chain there, so go if you visit <span class=\"zplain\">Suzhou</span>. If you don't go to <span class=\"zplain\">Suzhou</span> and are only in Shanghai, you can still try it. I have no specific place to recommend, but you can just search {D('松鼠桂鱼','sōngshǔ guìyú')} on Dianping."),
+  f"{D('松鼠桂鱼','sōngshǔ guìyú')} (“squirrel fish”) is a sweet-and-sour fried fish from <span class=\"zplain\">Suzhou</span>, and it's stellar. <span class=\"zplain\"><b>稻山村</b></span> is a chain there, so go if you visit <span class=\"zplain\">Suzhou</span>. If you don't go to <span class=\"zplain\">Suzhou</span> and are only in Shanghai, you can still try it. I have no specific place to recommend if you end up trying it in Shanghai instead of <span class=\"zplain\">Suzhou</span>, but you can just search {D('松鼠桂鱼','sōngshǔ guìyú')} on Dianping."),
  photo='img/dsc.jpg', cap='松鼠桂鱼')
 
 BHL = bcard("八合里","Bā Hé Lǐ","Ba He Li · Chaoshan beef hot pot", P(
