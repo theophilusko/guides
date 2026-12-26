@@ -319,6 +319,10 @@ SXM = bcard("三虾面","sān xiā miàn","Three-shrimp noodles, in Suzhou", P(
  "One of Suzhou's popular crab/shrimp dishes: noodles topped with shrimp meat, roe and “brains.”",
  "<b class=\"warn\">Straight up, I think it's very bland, so I personally didn't like it much.</b> But it's something to try just so you can say you tried it in Suzhou, if you have any interest. Look up some images and find a place on Dianping if you want to try it."), photo='img/sanxia.jpg', cap='三虾面')
 
+HAIRY = bcard("大闸蟹","dàzháxiè","Hairy crab", P(
+ "Hairy crab is a must-try if you're in Shanghai. TBH I went with other people and they showed me how to eat it, so I was quite lucky. I don't know which place is the best, but you can look online for where is good, for example "
+ '<a href="https://rachelgouk.com/best-restaurants-for-hairy-crab-in-shanghai/">this list from Rachel Gouk</a>.'))
+
 HOTPOT_INTRO = "<p>Both beef hot pot places below get 3–4 beef shipments straight from the farm every day, killed hours before you eat it. If you only have time for one, you can't go wrong with either; I'd lean slightly toward Chaode A Shui for something more classic and special, but honestly both are stellar.</p>"
 
 CDAS = bcard("潮德阿水牛肉火锅","Cháo Dé Ā Shuǐ Niúròu Huǒguō","Chaode A Shui · classic Chaoshan beef hot pot", P(
@@ -526,7 +530,7 @@ SH = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <section class="sec pagebrk"><h1 class="section" id="food">Main Food Recs</h1>
 {SHNOTE}{SQ}{DHC}{FEI}{HJYQ}{XJ}{BOT}{BHL}</section>
 <section class="sec pagebrk"><h1 class="section" id="more">Secondary Food Recs - Honorable Mentions</h1>
-{RHG}{SXM}</section>
+{RHG}{HAIRY}{SXM}</section>
 </body></html>'''
 SH = SH.replace("(see Shenzhen)", "(see my Shenzhen guide)")
 SH = SH.replace(" There's also one right next to both the St. Regis and the Grand Hyatt malls, if you happen to be staying at either.", '')
@@ -547,7 +551,7 @@ from PIL import Image as _ZI
 _w,_h=_ZI.open('img/zhuafan.jpg').size
 SH = SH[:_j]+f'<img src="img/zhuafan.jpg" style="flex:{_w/_h:.4f} 1 0">'+SH[_j:_i]+'烤包子 · 大盘鸡 · 拌面 · 大盘鸡 · 抓饭 (抓饭 photo: <a href="https://commons.wikimedia.org/wiki/File:Polu_at_Yisilan_Restaurant_Beijing_%2820171027184234%29.jpg">N509FZ</a>, '+CCSA+')</figcaption>'+SH[_i+len(_big):]
 # PDF only: slightly smaller Bottega photo keeps Xinjiang + Bottega on one page
-SH = SH.replace('</style>','@media print{.ph img[src*="bottega"]{max-height:1.95in!important}.ph img[src*="sanxia"]{max-height:2.3in!important}}</style>',1)
+SH = SH.replace('</style>','@media print{.ph img[src*="bottega"]{max-height:1.95in!important}.ph img[src*="sanxia"]{max-height:1.3in!important}.ph:has(img[src*="sanxia"]) figcaption{display:none}.ph.two:has(img[src*="rhg_"]) .row{width:65%;margin:0 auto}}</style>',1)
 open("/home/claude/guide_sh.html","w").write(SH)
 SZ = SZ.replace('<p class="simhead">BUT you need to get a Chinese SIM:</p>', '<div class="fullrow tkrow">' + phot(['img/tk/logo.jpg','img/tk/riders.jpg','img/tk/claypot1.jpg','img/tk/claypot2.jpg'], '') + phot(['img/tk/combo.jpg','img/tk/tea.jpg','img/tk/bag.jpg'], "I ordered claypot rice and it literally came to my home in a claypot... Also, delivery fees are so cheap that I'll often order from a few places together, for example Japanese food and pizza in the bottom-left photo.") + '</div><p class="simhead">BUT you need to get a Chinese SIM:</p>', 1)
 SZ = SZ.replace('<p class="simhead">BUT you need to get a Chinese SIM:</p>','<p class="simhead">BUT you need to get a Chinese SIM:</p><p>You need a Chinese phone number to sign up for the <span class="zplain"><b>美团</b></span> (Meituan) app and order takeout, so that\'s what the SIM card is for.</p>',1)
